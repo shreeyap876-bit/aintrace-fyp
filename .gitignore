@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# source PDFs are stored locally, only their hashes are recorded
+data/pdfs/*
+!data/pdfs/.gitkeep
+
+# parser output
+backend/results/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

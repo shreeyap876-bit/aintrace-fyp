@@ -1,0 +1,31 @@
+# AinTrace
+
+Point-in-time access to Nepali legislation. "Ain" (ऐन) is the Nepali word for an Act.
+
+Final year project (6CS007), BSc (Hons) Computer Science
+Shreeya Parajuli (2508853), Herald College Kathmandu / University of Wolverhampton
+Supervisor: Chiranjivi Khanal
+
+## The problem
+
+Nepal does not reissue a law when it changes. Parliament passes an amending Act with instructions such as "in section 5, for the words X substitute Y", and only the latest consolidated text is published. To find out what a section said on a past date, someone has to collect the original Act and every amendment and apply each change by hand.
+
+## What AinTrace does
+
+1. Reads amendment instructions from Nepal Gazette PDFs using OCR.
+2. Turns each instruction into a typed operation with a rule-based grammar. Anything the grammar cannot parse is flagged, never guessed.
+3. Lets an editor approve, correct or reject each operation.
+4. Applies approved operations in effective-date order and keeps every version.
+5. Shows readers the wording of an Act on a chosen date, with the source of each change.
+
+AinTrace is a study aid and research project. It does not give legal advice, and the Nepal Gazette remains the authoritative source.
+
+## Folder structure
+
+| Folder | Contents |
+|---|---|
+| `backend/` | FastAPI app, parser, consolidation engine and tests |
+| `frontend/` | Next.js website |
+| `data/` | OCR text, annotations and transcriptions |
+| `evaluation/` | Metrics scripts and results |
+| `docs/` | Requirements, design diagrams and weekly logs |
