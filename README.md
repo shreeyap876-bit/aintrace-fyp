@@ -29,3 +29,20 @@ AinTrace is a study aid and research project. It does not give legal advice, and
 | `data/` | OCR text, annotations and transcriptions |
 | `evaluation/` | Metrics scripts and results |
 | `docs/` | Requirements, design diagrams and weekly logs |
+
+## Running the backend
+
+Needs Python 3.12.
+
+```bash
+cp .env.example .env
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload
+```
+
+The API runs at http://localhost:8000. `GET /health` reports whether the API and the database are up, and the API docs are at `/docs`.
+
+Run the tests with `pytest` from the `backend` folder.
