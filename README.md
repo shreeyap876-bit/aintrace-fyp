@@ -1,5 +1,7 @@
 # AinTrace
 
+[![CI](https://github.com/shreeyap876-bit/aintrace-fyp/actions/workflows/ci.yml/badge.svg)](https://github.com/shreeyap876-bit/aintrace-fyp/actions/workflows/ci.yml)
+
 Point-in-time access to Nepali legislation. "Ain" (ऐन) is the Nepali word for an Act.
 
 Final year project (6CS007), BSc (Hons) Computer Science
