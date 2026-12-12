@@ -46,3 +46,15 @@ uvicorn app.main:app --reload
 The API runs at http://localhost:8000. `GET /health` reports whether the API and the database are up, and the API docs are at `/docs`.
 
 Run the tests with `pytest` from the `backend` folder.
+
+## Running the frontend
+
+Needs Node 22 or newer.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The landing page at http://localhost:3000 shows whether the API is up.

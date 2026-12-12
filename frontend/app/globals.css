@@ -1,0 +1,57 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fafaf7;
+  color: #1d2430;
+  font-family: system-ui, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 18vh 1.5rem 3rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+h1 span {
+  color: #9b2335;
+  font-weight: 500;
+}
+
+.lead {
+  margin: 0.75rem 0 2rem;
+  font-size: 1.25rem;
+}
+
+.status {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #6b7280;
+  background: #ffffff;
+}
+
+.status.ok {
+  border-color: #1f7a4d;
+}
+
+.status.database-down {
+  border-color: #b7791f;
+}
+
+.status.offline {
+  border-color: #b42318;
+}
+
+.note {
+  margin-top: 2rem;
+  color: #525b6b;
+  font-size: 0.9rem;
+}
