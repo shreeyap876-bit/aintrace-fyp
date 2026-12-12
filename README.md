@@ -72,3 +72,13 @@ npm run dev
 ```
 
 The landing page at http://localhost:3000 shows whether the API is up.
+
+## Parser demo
+
+From the `backend` folder, with the virtual environment active:
+
+```bash
+python -m app.parser.demo data/dev/act_2082.txt
+```
+
+This reads the OCR text of the 2082 amending Act, then prints how many instructions were found, how many were parsed for each operation type, and every flagged instruction with a suggested reason. The 2082 Act is development data, so these counts are not accuracy figures.
