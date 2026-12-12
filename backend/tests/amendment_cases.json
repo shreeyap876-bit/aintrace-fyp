@@ -1,0 +1,19 @@
+[
+  {"source": "2075 Act, real", "expect": "SUBSTITUTE", "text": "दफा २ को खण्ड (छ) को सट्टा देहायको खण्ड (छ) राखिएको छ"},
+  {"source": "2075 Act, real", "expect": "SUBSTITUTE", "text": "दफा ३क. को सट्टा देहायको दफा ३क. राखिएको छ"},
+  {"source": "2075 Act, real", "expect": "INSERT_AFTER", "text": "दफा ३छ. पछि देहायको दफा ३ज. थपिएको छ"},
+  {"source": "2082 Act, real", "expect": "SUBSTITUTE_TEXT", "text": "दफा ३ को उपदफा (२) को खण्ड (च) मा रहेका \"र्जाज ददने\" भन्ने शब्दहरूको सट्टा \"र्जाज ददने र दस्तुर तोक्ने\" भन्ने शब्दहरू राखिएका छन्"},
+  {"source": "2082 Act, real", "expect": "DELETE_TEXT", "text": "दफा ६ को उपदफा (२) मा रहेका \"को दफा २५ को खण्ड (११)\" भन्ने शब्दहरू झिकिएका छन्"},
+  {"source": "2082 Act, real", "expect": "DELETE", "text": "दफा १२ख. को उपदफा (५) झिकिएको छ"},
+  {"source": "2082 Act, real", "expect": "SUBSTITUTE_TEXT", "text": "दफा १८ को खण्ड (ग) को प्रतिबन्धात्मक वाक्यांशमा रहेका \"खण्ड (ग२)\" भन्ने शब्दहरूको सट्टा \"खण्ड (च)\" भन्ने शब्दहरू राखिएका छन्"},
+  {"source": "2082 Act, real", "expect": "SUBSTITUTE_TEXT", "text": "दफा ३६ को उपदफा (१) को खण्ड (ख) मा रहेको “क्षेत्रीय” भन्ने शब्दको सट्टा “प्रदेश” भन्ने शब्द राखिएको छ"},
+  {"source": "2082 Act, from summary", "expect": "DELETE", "text": "दफा ३ख. को उपदफा (३) को स्पष्टीकरण झिकिएको छ"},
+  {"source": "2082 Act, from summary", "expect": "INSERT_AFTER", "text": "दफा २ को खण्ड (ञ२) पछि देहायको खण्ड (ञ३) थपिएको छ"},
+  {"source": "2082 Act, from summary", "expect": "SUBSTITUTE", "text": "दफा ११ को सट्टा देहायको दफा ११ राखिएको छ"},
+  {"source": "2082 Act, from summary", "expect": "SUBSTITUTE_TEXT", "text": "दफा ५४ को उपदफा (३) मा रहेका \"पाँच वर्षसम्म\" भन्ने शब्दहरूको सट्टा \"दश वर्षसम्म\" भन्ने शब्दहरू राखिएका छन्"},
+  {"source": "2082 Act, from summary", "expect": "SUBSTITUTE_ALL", "text": "दफा ४ मा ठाउँ ठाउँमा रहेका \"व्यवस्थापिका-संसद्\" भन्ने शब्दहरूको सट्टा \"प्रतिनिधि सभा\" भन्ने शब्दहरू राखिएका छन्"},
+  {"source": "2082 Act, from summary", "expect": "INSERT_INTO", "text": "दफा ५ को उपदफा (१) मा देहायको प्रतिबन्धात्मक वाक्यांश थपिएको छ"},
+  {"source": "2082 Act, from summary", "expect": "REPEAL", "text": "देहायका ऐनहरू खारेज गरिएका छन्"},
+  {"source": "constructed", "expect": "RENUMBER", "text": "दफा ७ को खण्ड (ग) लाई खण्ड (घ) कायम गरिएको छ"},
+  {"source": "2082 Act, real (garbled, no clean-up)", "expect": "DELETE", "text": "दफा १२ख. को उपदफा (५) क्षझयकएको छ"}
+]

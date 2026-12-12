@@ -1,0 +1,65 @@
+// AinTrace amendment grammar, v0
+// Ported from the feasibility prototype. Written while reading the 2082 Act (development data).
+// A sentence that matches no rule is a parse error, which the caller turns into a flag.
+
+start: instruction "।"?
+
+instruction: insert_words | substitute_prov | substitute_words | insert_after | insert_into
+           | delete_prov | delete_words | renumber | repeal
+
+// (1) whole-provision substitution: "दफा २ को खण्ड (छ) को सट्टा देहायको खण्ड (छ) राखिएको छ"
+substitute_prov: target "को" "सट्टा" ("देहायको"|"देहायका") unit PLACED
+// (2) word substitution: [loc मा] [ठाउँ ठाउँमा] रहेका "x" भन्ने शब्द(हरू)को सट्टा "y" भन्ने शब्द(हरू) राखिएका छन्
+substitute_words: [location] [GLOBAL] [PRESENT] pair ("र" pair)* PLACED
+pair: QUOTED BHANNE WORDS_OF "सट्टा" QUOTED BHANNE WORDS
+insert_words: [location] [PRESENT] QUOTED BHANNE WORDS_AFTER QUOTED BHANNE WORDS ADDED
+// (3) insert after: "दफा ३छ. पछि देहायको दफा ३ज. थपिएको छ"
+insert_after: target "पछि" ("देहायको"|"देहायका") unit ADDED
+// (4) insert into: "दफा ५ को उपदफा (१) मा देहायको प्रतिबन्धात्मक वाक्यांश थपिएको छ"
+insert_into: target "मा" ("देहायको"|"देहायका") unit ADDED
+// (5) delete provision: "दफा १२ख. को उपदफा (५) झिकिएको छ"
+delete_prov: target [HEADING_AFTER] DELETED
+// (6) delete words: "... मा रहेका "x" भन्ने शब्दहरू झिकिएका छन्"
+delete_words: location [PRESENT] QUOTED BHANNE (WORDS|DIGIT_WORD) DELETED
+// (7) renumber: "खण्ड (ग) लाई खण्ड (घ) कायम गरिएको छ"
+renumber: target "लाई" unit RENUMBERED
+// (8) repeal: "देहायका ऐनहरू खारेज गरिएका छन्"
+repeal: "देहायका" "ऐनहरू" REPEALED
+
+location: target ("मा" | "को")
+target: part ("को" part)*
+part: SECTION | SECTIONS | SUBSECTION | CLAUSE | CLAUSES | PROVISO | EXPLANATION | HEADING
+unit: SECTION | SECTIONS | SUBSECTION | SUBSECTIONS | CLAUSE | CLAUSES | PROVISO | EXPLANATION | BARE_SUBSECTION
+
+SECTION: "दफा" WS NUM LETTER? "."?
+SUBSECTION: "उपदफा" WS ("(" NUM LETTER? ")" | NUM ("." NUM)+)
+SECTIONS: "दफा" WS NUM LETTER? "."? (WS? ("र"|",") WS? NUM LETTER? "."?)+
+CLAUSES: "खण्ड" WS "(" LETTER NUM? ")" (WS? ("र"|",") WS? "(" LETTER NUM? ")")+
+HEADING: "दफा" WS "शीर्षक"
+HEADING_AFTER: "दफा" WS "शीर्षक" WS "पछि" WS PRESENT_T
+SUBSECTIONS: "उपदफा" WS "(" NUM LETTER? ")" (WS? ("र"|",") WS? "(" NUM LETTER? ")")+
+BARE_SUBSECTION: "उपदफा"
+CLAUSE: "खण्ड" WS "(" LETTER NUM? ")"
+PROVISO: "प्रतिबन्धात्मक" WS "वाक्यांश"
+EXPLANATION: "स्पष्टीकरण"
+
+NUM: /[०-९0-9]+/
+LETTER: /[क-ह]/
+
+QUOTED: /"[^"]*"/ | /“[^”]*”/
+BHANNE: "भन्ने"
+WORDS_OF: /शब्द(हरू)?को/
+WORDS: /शब्द(हरू)?/
+WORDS_AFTER: /शब्द(हरू)?पछि/
+DIGIT_WORD: /अ[ङड]्?क/
+GLOBAL: "ठाउँ ठाउँमा"
+PRESENT: /रहेक[ोा]/
+PRESENT_T: /रहेक[ोा]/
+PLACED: /राखिएक[ोा] छ(न्)?/
+ADDED: /थपिएक[ोा] छ(न्)?/
+DELETED: /झिकिएक[ोा] छ(न्)?/
+RENUMBERED: /कायम गरिएक[ोा] छ(न्)?/
+REPEALED: /खारेज गरिएक[ोा] छ(न्)?/
+
+%import common.WS
+%ignore WS
