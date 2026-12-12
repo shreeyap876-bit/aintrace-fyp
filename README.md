@@ -30,7 +30,21 @@ AinTrace is a study aid and research project. It does not give legal advice, and
 | `evaluation/` | Metrics scripts and results |
 | `docs/` | Requirements, design diagrams and weekly logs |
 
-## Running the backend
+## Running everything with Docker
+
+```bash
+cp .env.example .env      # then change POSTGRES_PASSWORD, in both places
+docker compose up --build
+```
+
+| Service | Address |
+|---|---|
+| Website | http://localhost:3000 |
+| API health check | http://localhost:8000/health |
+| PostgreSQL | localhost:5433 |
+| Redis | localhost:6379 |
+
+## Running the backend on its own
 
 Needs Python 3.12.
 
@@ -47,7 +61,7 @@ The API runs at http://localhost:8000. `GET /health` reports whether the API and
 
 Run the tests with `pytest` from the `backend` folder.
 
-## Running the frontend
+## Running the frontend on its own
 
 Needs Node 22 or newer.
 
