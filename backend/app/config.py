@@ -1,6 +1,10 @@
 """Settings read from environment variables (or a local .env file)."""
 
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -9,6 +13,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://aintrace:change-me@localhost:5433/aintrace"
     # Comma-separated list of sites allowed to call the API from a browser
     cors_origins: str = "http://localhost:3000"
+    # Uploaded Gazette PDFs, each named by its SHA-256 hash
+    pdf_store_dir: Path = REPO_ROOT / "data" / "pdfs"
 
     @property
     def cors_origin_list(self) -> list[str]:

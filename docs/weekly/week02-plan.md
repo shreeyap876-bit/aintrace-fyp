@@ -1,0 +1,34 @@
+# Week 2 Plan: OCR pipeline
+
+The Week 2 goals from the Week 1 log, split over three days.
+
+## Day 1: storing PDFs and rendering pages
+
+- [x] `app/ocr/storage.py`: check that an upload is a PDF, name it by its SHA-256 hash and copy it into `data/pdfs/`. Storing the same file twice keeps one copy.
+- [x] `app/ocr/render.py`: render pages to PNG at 300 dpi with `pdftoppm`, optionally a page range. Clear errors when `pdftoppm` is missing or the PDF is broken.
+- [x] `PDF_STORE_DIR` setting, so the storage folder can be changed.
+- [x] Tests for both, using a small PDF made inside the tests (no Gazette file in git).
+- [x] CI installs `poppler-utils` so the render tests run there too.
+
+## Day 2: Tesseract and the OCR command
+
+- [ ] `app/ocr/tesseract.py`: run Tesseract with `-l nep --psm 6` on each page image and return the text per page.
+- [ ] `python -m app.ocr.run <file.pdf>`: store the PDF, render, OCR and write one text file, with page markers, to `data/transcriptions/` or a chosen path.
+- [ ] Tests for the Tesseract step (skipped if Tesseract or the Nepali data is missing) and for the command.
+- [ ] Install `poppler-utils`, `tesseract-ocr` and `tesseract-ocr-nep` in the backend Docker image and in CI.
+
+## Day 3: timing, transcription pages and the log
+
+- [ ] OCR a full Gazette Act and record the time per page and in total.
+- [ ] Compare the new OCR output with `data/dev/act_2082.txt` and run the parser demo on it.
+- [ ] Choose 3–5 pages to transcribe by hand for the Week 3 OCR model comparison, with the reason for each choice.
+- [ ] Write `docs/weekly/week02.md`, update the README.
+
+## Day 1 notes
+
+- Tests: 42 / 42 passing (23 from Week 1, 10 storage, 9 render). `ruff check` clean.
+- The render tests need `pdftoppm` and `pdfinfo`. They are skipped where Poppler is missing, and CI now installs it, so they do run on every push.
+- pdftoppm rounds the image size up to a whole pixel: an A4 page at 300 dpi is 2480 px wide, not 2479.
+- `render_pages` deletes old `page-*.png` files in the output folder first, so pages from an earlier, longer PDF are never mixed in.
+- The storage copies to a temporary file and then renames it, so a half-copied PDF never has a hash name.
+- No real Gazette PDF is in `data/pdfs/` yet. One is needed for the Day 3 timing.
