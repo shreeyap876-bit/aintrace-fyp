@@ -40,6 +40,6 @@ The Week 2 goals from the Week 1 log, split over three days.
 - The command does not replace an existing text file unless `--force` is given, because hand-corrected transcriptions are kept in the same folder.
 - `--language` chooses the Tesseract model, ready for the Week 3 comparison. `act_2082.txt` was made with `hin`, but the new command uses `nep` by default, so the Day 3 comparison should run both.
 - The Nepali test reads a small drawn image of the 2082 Act's title, not a scan. It shows that the step works, not how accurate the OCR is.
-- The Docker image has not been built with the new packages yet, because Docker was not running. To be checked on Day 3.
+- The backend Docker image builds with the new packages, and the OCR command reads the Nepali test page inside the container.
 - Inside Docker, the `api` container has no `data/` folder mounted yet. That is needed when uploads arrive (Week 13).
 - Still needed for Day 3: a real Gazette PDF.
