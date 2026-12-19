@@ -75,6 +75,23 @@ npm run dev
 
 The landing page at http://localhost:3000 shows whether the API is up.
 
+## OCR a Gazette PDF
+
+Needs Poppler and Tesseract with the Nepali data:
+
+```bash
+brew install poppler tesseract tesseract-lang                        # macOS
+sudo apt install poppler-utils tesseract-ocr tesseract-ocr-nep       # Ubuntu
+```
+
+From the `backend` folder, with the virtual environment active:
+
+```bash
+python -m app.ocr.run path/to/gazette.pdf
+```
+
+This stores the PDF in `data/pdfs/` under its SHA-256 hash, renders the pages at 300 dpi, reads them with Tesseract and writes the text to `data/transcriptions/`. Use `-o` to choose the output file, `--first-page` and `--last-page` for part of a PDF, and `--help` for the other options. The text is raw OCR output, mistakes included.
+
 ## Parser demo
 
 From the `backend` folder, with the virtual environment active:

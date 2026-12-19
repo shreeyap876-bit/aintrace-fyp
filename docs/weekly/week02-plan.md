@@ -12,10 +12,10 @@ The Week 2 goals from the Week 1 log, split over three days.
 
 ## Day 2: Tesseract and the OCR command
 
-- [ ] `app/ocr/tesseract.py`: run Tesseract with `-l nep --psm 6` on each page image and return the text per page.
-- [ ] `python -m app.ocr.run <file.pdf>`: store the PDF, render, OCR and write one text file, with page markers, to `data/transcriptions/` or a chosen path.
-- [ ] Tests for the Tesseract step (skipped if Tesseract or the Nepali data is missing) and for the command.
-- [ ] Install `poppler-utils`, `tesseract-ocr` and `tesseract-ocr-nep` in the backend Docker image and in CI.
+- [x] `app/ocr/tesseract.py`: run Tesseract with `-l nep --psm 6` on each page image and return the text per page.
+- [x] `python -m app.ocr.run <file.pdf>`: store the PDF, render, OCR and write one text file, with page markers, to `data/transcriptions/` or a chosen path.
+- [x] Tests for the Tesseract step (skipped if Tesseract or the Nepali data is missing) and for the command.
+- [x] Install `poppler-utils`, `tesseract-ocr` and `tesseract-ocr-nep` in the backend Docker image and in CI.
 
 ## Day 3: timing, transcription pages and the log
 
@@ -32,3 +32,14 @@ The Week 2 goals from the Week 1 log, split over three days.
 - `render_pages` deletes old `page-*.png` files in the output folder first, so pages from an earlier, longer PDF are never mixed in.
 - The storage copies to a temporary file and then renames it, so a half-copied PDF never has a hash name.
 - No real Gazette PDF is in `data/pdfs/` yet. One is needed for the Day 3 timing.
+
+## Day 2 notes
+
+- Tests: 51 / 51 passing (9 new: 4 Tesseract, 5 command). `ruff check` clean.
+- Each page in the text file starts with a marker line such as `=== page 3 ===`, so an instruction can be traced to its page. The parser's clean-up removes these lines.
+- The command does not replace an existing text file unless `--force` is given, because hand-corrected transcriptions are kept in the same folder.
+- `--language` chooses the Tesseract model, ready for the Week 3 comparison. `act_2082.txt` was made with `hin`, but the new command uses `nep` by default, so the Day 3 comparison should run both.
+- The Nepali test reads a small drawn image of the 2082 Act's title, not a scan. It shows that the step works, not how accurate the OCR is.
+- The Docker image has not been built with the new packages yet, because Docker was not running. To be checked on Day 3.
+- Inside Docker, the `api` container has no `data/` folder mounted yet. That is needed when uploads arrive (Week 13).
+- Still needed for Day 3: a real Gazette PDF.

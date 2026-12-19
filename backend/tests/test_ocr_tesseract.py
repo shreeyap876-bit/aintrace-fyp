@@ -1,0 +1,47 @@
+import shutil
+from pathlib import Path
+
+import pytest
+
+from app.ocr import render, tesseract
+from app.ocr.render import ToolMissing
+from app.ocr.tesseract import LanguageMissing, OcrFailed, check_language, ocr_image, ocr_pages
+
+# A drawn image of the title "केही नेपाल ऐन संशोधन गर्ने ऐन", not a scan
+NEPALI_PAGE = Path(__file__).parent / "fixtures" / "page-7.png"
+
+has_tesseract = shutil.which("tesseract") is not None
+needs_tesseract = pytest.mark.skipif(not has_tesseract, reason="tesseract is not installed")
+needs_nepali = pytest.mark.skipif(
+    not has_tesseract or "nep" not in tesseract.installed_languages(),
+    reason="Tesseract's Nepali data is not installed",
+)
+
+
+@needs_nepali
+def test_nepali_page_is_read():
+    (page,) = ocr_pages([NEPALI_PAGE])
+    assert page.number == 7
+    assert "नेपाल" in page.text
+    assert "संशोधन" in page.text
+    assert "\f" not in page.text
+
+
+@needs_tesseract
+def test_missing_language_is_reported():
+    with pytest.raises(LanguageMissing, match="no-such-model"):
+        check_language("no-such-model")
+
+
+@needs_nepali
+def test_broken_image_is_reported(tmp_path):
+    broken = tmp_path / "page-1.png"
+    broken.write_bytes(b"not an image")
+    with pytest.raises(OcrFailed, match="page-1.png"):
+        ocr_image(broken)
+
+
+def test_missing_tesseract_is_reported(monkeypatch):
+    monkeypatch.setattr(render.shutil, "which", lambda name: None)
+    with pytest.raises(ToolMissing, match="tesseract-ocr"):
+        ocr_image(NEPALI_PAGE)

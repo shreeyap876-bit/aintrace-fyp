@@ -37,11 +37,12 @@ OCR_FIXES = [
 ]
 
 PAGE_NUMBER = re.compile(r"[०-९0-9]+")
+PAGE_MARKER = re.compile(r"^=== page \d+ ===$", re.MULTILINE)  # written by app.ocr.run
 
 
 def clean_ocr_text(raw: str) -> str:
-    """Return the OCR text as one line with known mistakes fixed and page numbers removed."""
-    text = raw
+    """Return the OCR text as one line, with known mistakes fixed and page numbers removed."""
+    text = PAGE_MARKER.sub("", raw)
     for wrong, right in OCR_FIXES:
         text = text.replace(wrong, right)
     text = re.sub(r"[ \t]+", " ", text)

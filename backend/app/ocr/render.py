@@ -16,10 +16,13 @@ class RenderFailed(RuntimeError):
     """pdftoppm could not render the PDF."""
 
 
+PACKAGES = {"pdftoppm": "poppler-utils", "pdfinfo": "poppler-utils", "tesseract": "tesseract-ocr"}
+
+
 def find_tool(name: str) -> str:
     path = shutil.which(name)
     if path is None:
-        raise ToolMissing(f"{name} is not installed (it comes with poppler-utils)")
+        raise ToolMissing(f"{name} is not installed (it comes with {PACKAGES[name]})")
     return path
 
 
