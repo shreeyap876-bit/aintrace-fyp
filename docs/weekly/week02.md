@@ -1,7 +1,7 @@
 # Week 2 Progress Log: AinTrace
 
 **Student:** Shreeya Parajuli (2508853) · **Supervisor:** Chiranjivi Khanal
-**Week:** 2 of 20 · **Dates:** ____ to ____ · **Meeting date:** ____
+**Week:** 2 of 20 · **Dates:** 18 to 20 December 2026 · **Meeting date:** ____
 
 ## 1. What was done this week
 
