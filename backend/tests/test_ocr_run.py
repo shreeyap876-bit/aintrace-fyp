@@ -25,7 +25,7 @@ def store(tmp_path, monkeypatch):
 
 
 @needs_ocr_tools
-def test_pdf_becomes_a_text_file(tmp_path, store):
+def test_pdf_becomes_a_text_file(tmp_path, store, capsys):
     pdf = make_pdf(tmp_path / "act.pdf", pages=3)
     # The test PDF is in English, so the English model reads it
     assert run.main([str(pdf), "-l", "eng", "--first-page", "2"]) == 0
@@ -36,6 +36,10 @@ def test_pdf_becomes_a_text_file(tmp_path, store):
     assert "=== page 1 ===" not in text
     assert text.count("test page") == 2
     assert (store / f"{sha256_of(pdf)}.pdf").is_file()
+
+    printed = capsys.readouterr().out
+    assert "Rendering: " in printed
+    assert "OCR: " in printed
 
 
 def test_existing_text_file_is_not_replaced(tmp_path, capsys):
@@ -71,3 +75,11 @@ def test_errors_are_messages_not_tracebacks(tmp_path, capsys):
 def test_parser_clean_up_removes_page_markers():
     text = run.join_pages([PageText(1, "दफा ५ को"), PageText(12, "सट्टा")])
     assert clean_ocr_text(text) == "दफा ५ को सट्टा"
+
+
+def test_timing_summary_gives_totals_averages_and_extremes():
+    summary = run.timing_summary(1.0, {4: 1.0, 5: 4.0})
+    assert "Rendering: 1.0 s, 0.50 s per page" in summary
+    assert "OCR: 5.0 s, 2.50 s per page" in summary
+    assert "fastest: page 4, 1.00 s" in summary
+    assert "slowest: page 5, 4.00 s" in summary

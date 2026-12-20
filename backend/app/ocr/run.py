@@ -45,6 +45,20 @@ def write_text(path: Path, text: str) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def timing_summary(render_seconds: float, page_seconds: dict[int, float]) -> str:
+    """Time per page and in total, from the OCR seconds of each page number."""
+    ocr_seconds = sum(page_seconds.values())
+    slowest = max(page_seconds, key=page_seconds.__getitem__)
+    fastest = min(page_seconds, key=page_seconds.__getitem__)
+    return (
+        f"Rendering: {render_seconds:.1f} s, "
+        f"{render_seconds / len(page_seconds):.2f} s per page\n"
+        f"OCR: {ocr_seconds:.1f} s, {ocr_seconds / len(page_seconds):.2f} s per page "
+        f"(fastest: page {fastest}, {page_seconds[fastest]:.2f} s; "
+        f"slowest: page {slowest}, {page_seconds[slowest]:.2f} s)"
+    )
+
+
 def positive(value: str) -> int:
     number = int(value)
     if number < 1:
@@ -79,16 +93,25 @@ def run(args: argparse.Namespace) -> None:
     print(f"PDF SHA-256: {stored.sha256}{' (already stored)' if stored.already_stored else ''}")
 
     with tempfile.TemporaryDirectory(prefix="aintrace-ocr-") as folder:
+        render_started = time.perf_counter()
         images = render_pages(
             stored.path, Path(folder), args.dpi, args.first_page, args.last_page
         )
+        render_seconds = time.perf_counter() - render_started
         print(f"Rendered {len(images)} page(s) at {args.dpi} dpi")
-        pages = []
+        pages, page_seconds = [], {}
+        page_started = time.perf_counter()
         for page in ocr_pages(images, args.language):
+            page_seconds[page.number] = time.perf_counter() - page_started
             pages.append(page)
-            print(f"Page {page.number}: {len(page.text)} characters")
+            print(
+                f"Page {page.number}: {len(page.text)} characters, "
+                f"{page_seconds[page.number]:.2f} s"
+            )
+            page_started = time.perf_counter()
 
     write_text(output, join_pages(pages))
+    print(timing_summary(render_seconds, page_seconds))
     seconds = time.perf_counter() - started
     print(f"Wrote {output} ({args.language} model, {seconds:.1f} s)")
 

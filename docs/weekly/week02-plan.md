@@ -19,10 +19,10 @@ The Week 2 goals from the Week 1 log, split over three days.
 
 ## Day 3: timing, transcription pages and the log
 
-- [ ] OCR a full Gazette Act and record the time per page and in total.
-- [ ] Compare the new OCR output with `data/dev/act_2082.txt` and run the parser demo on it.
-- [ ] Choose 3–5 pages to transcribe by hand for the Week 3 OCR model comparison, with the reason for each choice.
-- [ ] Write `docs/weekly/week02.md`, update the README.
+- [x] OCR a full Gazette Act and record the time per page and in total.
+- [x] Compare the new OCR output with `data/dev/act_2082.txt` and run the parser demo on it.
+- [x] Choose 3–5 pages to transcribe by hand for the Week 3 OCR model comparison, with the reason for each choice.
+- [x] Write `docs/weekly/week02.md`, update the README.
 
 ## Day 1 notes
 
@@ -43,3 +43,12 @@ The Week 2 goals from the Week 1 log, split over three days.
 - The backend Docker image builds with the new packages, and the OCR command reads the Nepali test page inside the container.
 - Inside Docker, the `api` container has no `data/` folder mounted yet. That is needed when uploads arrive (Week 13).
 - Still needed for Day 3: a real Gazette PDF.
+
+## Day 3 notes
+
+- Tests: 52 / 52 passing (1 new, for the timing summary). `ruff check` clean.
+- The PDF used has the same SHA-256 as the one recorded in `data/dev/README.md`.
+- The OCR command now prints the time per page, and the rendering and OCR totals.
+- Full Act with `nep`: 89.0 s for 62 pages. With `hin`: 103.8 s.
+- Parsed instructions: 162 on `act_2082.txt`, 154 on the new `hin` text, 151 on the new `nep` text. The reasons are in `week02.md`.
+- Pages to transcribe: 2, 23, 29, 54 and 62. See `data/transcriptions/README.md`.

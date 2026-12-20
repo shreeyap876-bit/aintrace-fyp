@@ -92,6 +92,8 @@ python -m app.ocr.run path/to/gazette.pdf
 
 This stores the PDF in `data/pdfs/` under its SHA-256 hash, renders the pages at 300 dpi, reads them with Tesseract and writes the text to `data/transcriptions/`. Use `-o` to choose the output file, `--first-page` and `--last-page` for part of a PDF, and `--help` for the other options. The text is raw OCR output, mistakes included.
 
+The command prints the time for each page and in total. The 62-page 2082 Act takes about 90 seconds on an Apple M5 laptop. The timings and a comparison of the Nepali and Hindi models are in `docs/weekly/week02.md`.
+
 ## Parser demo
 
 From the `backend` folder, with the virtual environment active:
