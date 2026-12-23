@@ -25,25 +25,36 @@ class PageText:
     text: str
 
 
-def installed_languages() -> set[str]:
-    result = subprocess.run(
-        [find_tool("tesseract"), "--list-langs"], capture_output=True, text=True, check=False
-    )
+def model_folder_option(tessdata_dir: Path | None) -> list[str]:
+    """Tesseract reads its own installed models unless it is given another folder."""
+    return [] if tessdata_dir is None else ["--tessdata-dir", str(tessdata_dir)]
+
+
+def installed_languages(tessdata_dir: Path | None = None) -> set[str]:
+    command = [find_tool("tesseract"), "--list-langs", *model_folder_option(tessdata_dir)]
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
     if result.returncode != 0:
         raise ToolMissing(f"tesseract cannot list its languages: {result.stderr.strip()}")
     # The first line is a heading: List of available languages in "..." (n):
     return {line.strip() for line in result.stdout.splitlines()[1:] if line.strip()}
 
 
-def check_language(language: str) -> None:
+def check_language(language: str, tessdata_dir: Path | None = None) -> None:
     """Stop early if the language data is missing, before any page is rendered."""
-    if language not in installed_languages():
+    if tessdata_dir is not None and not tessdata_dir.is_dir():
+        raise LanguageMissing(f"model folder not found: {tessdata_dir}")
+    if language not in installed_languages(tessdata_dir):
+        if tessdata_dir is not None:
+            raise LanguageMissing(f"there is no '{language}' model in {tessdata_dir}")
         raise LanguageMissing(f"Tesseract has no '{language}' language data installed")
 
 
-def ocr_image(image: Path, language: str = DEFAULT_LANGUAGE) -> str:
+def ocr_image(
+    image: Path, language: str = DEFAULT_LANGUAGE, tessdata_dir: Path | None = None
+) -> str:
     """Return the raw text of one page image, OCR mistakes included."""
     command = [find_tool("tesseract"), str(image), "stdout"]
+    command += model_folder_option(tessdata_dir)
     command += ["-l", language, "--psm", str(PAGE_SEGMENTATION_MODE)]
     result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
     if result.returncode != 0:
@@ -52,7 +63,9 @@ def ocr_image(image: Path, language: str = DEFAULT_LANGUAGE) -> str:
     return result.stdout.replace("\f", "").strip()
 
 
-def ocr_pages(images: Iterable[Path], language: str = DEFAULT_LANGUAGE) -> Iterator[PageText]:
+def ocr_pages(
+    images: Iterable[Path], language: str = DEFAULT_LANGUAGE, tessdata_dir: Path | None = None
+) -> Iterator[PageText]:
     """OCR page images one at a time, so the caller can show progress."""
     for image in images:
-        yield PageText(page_number(image), ocr_image(image, language))
+        yield PageText(page_number(image), ocr_image(image, language, tessdata_dir))

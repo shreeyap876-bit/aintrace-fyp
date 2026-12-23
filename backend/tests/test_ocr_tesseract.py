@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -31,6 +32,39 @@ def test_nepali_page_is_read():
 def test_missing_language_is_reported():
     with pytest.raises(LanguageMissing, match="no-such-model"):
         check_language("no-such-model")
+
+
+@needs_tesseract
+def test_model_is_looked_up_in_the_chosen_folder(tmp_path):
+    (tmp_path / "script").mkdir()
+    (tmp_path / "script" / "Devanagari.traineddata").touch()
+    check_language("script/Devanagari", tmp_path)
+    # Installed models do not count when another folder is chosen
+    with pytest.raises(LanguageMissing, match="no 'eng' model in"):
+        check_language("eng", tmp_path)
+
+
+def test_missing_model_folder_is_reported(tmp_path):
+    with pytest.raises(LanguageMissing, match="model folder not found"):
+        check_language("nep", tmp_path / "missing")
+
+
+@pytest.mark.parametrize("folder", [None, Path("models")])
+def test_model_folder_is_passed_to_tesseract(monkeypatch, folder):
+    commands = []
+
+    def fake_run(command, **kwargs):
+        commands.append(command)
+        return subprocess.CompletedProcess(command, 0, stdout="text\f", stderr="")
+
+    monkeypatch.setattr(tesseract, "find_tool", lambda name: name)
+    monkeypatch.setattr(tesseract.subprocess, "run", fake_run)
+    assert ocr_image(NEPALI_PAGE, "nep", folder) == "text"
+    (command,) = commands
+    if folder is None:
+        assert "--tessdata-dir" not in command
+    else:
+        assert command[command.index("--tessdata-dir") + 1] == "models"
 
 
 @needs_nepali

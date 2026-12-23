@@ -21,6 +21,11 @@ next-env.d.ts
 data/pdfs/*
 !data/pdfs/.gitkeep
 
+# page images and OCR models are large and can be made again (see the README in each folder)
+data/transcriptions/images/
+data/tessdata_best/*
+!data/tessdata_best/README.md
+
 # parser output
 backend/results/
 
@@ -28,3 +33,4 @@ backend/results/
 .DS_Store
 .vscode/
 .idea/
+.claude/

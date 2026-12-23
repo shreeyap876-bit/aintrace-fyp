@@ -75,6 +75,11 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
         "-o", "--output", type=Path, help="text file to write (default: data/transcriptions/)"
     )
     parser.add_argument("-l", "--language", default=DEFAULT_LANGUAGE, help="Tesseract model")
+    parser.add_argument(
+        "--tessdata-dir",
+        type=Path,
+        help="folder with the Tesseract models (default: the installed ones)",
+    )
     parser.add_argument("--dpi", type=positive, default=DEFAULT_DPI)
     parser.add_argument("--first-page", type=positive)
     parser.add_argument("--last-page", type=positive)
@@ -86,7 +91,7 @@ def run(args: argparse.Namespace) -> None:
     output = args.output or DEFAULT_OUTPUT_DIR / f"{args.pdf.stem}.txt"
     if output.exists() and not args.force:
         raise FileExistsError(f"{output} already exists (use --force to replace it)")
-    check_language(args.language)
+    check_language(args.language, args.tessdata_dir)
 
     started = time.perf_counter()
     stored = store_pdf(args.pdf, settings.pdf_store_dir)
@@ -101,7 +106,7 @@ def run(args: argparse.Namespace) -> None:
         print(f"Rendered {len(images)} page(s) at {args.dpi} dpi")
         pages, page_seconds = [], {}
         page_started = time.perf_counter()
-        for page in ocr_pages(images, args.language):
+        for page in ocr_pages(images, args.language, args.tessdata_dir):
             page_seconds[page.number] = time.perf_counter() - page_started
             pages.append(page)
             print(
@@ -113,7 +118,8 @@ def run(args: argparse.Namespace) -> None:
     write_text(output, join_pages(pages))
     print(timing_summary(render_seconds, page_seconds))
     seconds = time.perf_counter() - started
-    print(f"Wrote {output} ({args.language} model, {seconds:.1f} s)")
+    source = f"from {args.tessdata_dir}" if args.tessdata_dir else "installed with Tesseract"
+    print(f"Wrote {output} ({args.language} model {source}, {seconds:.1f} s)")
 
 
 def main(argv: list[str] | None = None) -> int:

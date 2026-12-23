@@ -72,6 +72,17 @@ def test_errors_are_messages_not_tracebacks(tmp_path, capsys):
     assert "file not found" in capsys.readouterr().err
 
 
+@needs_ocr_tools
+def test_model_folder_option_is_used(tmp_path, capsys):
+    pdf = make_pdf(tmp_path / "act.pdf")
+    models = tmp_path / "models"
+    models.mkdir()
+    # An empty folder: the installed English model must not be used instead
+    assert run.main([str(pdf), "-l", "eng", "--tessdata-dir", str(models)]) == 1
+    assert "no 'eng' model in" in capsys.readouterr().err
+    assert not (tmp_path / "transcriptions" / "act.txt").exists()
+
+
 def test_parser_clean_up_removes_page_markers():
     text = run.join_pages([PageText(1, "दफा ५ को"), PageText(12, "सट्टा")])
     assert clean_ocr_text(text) == "दफा ५ को सट्टा"
