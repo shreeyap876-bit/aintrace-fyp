@@ -34,3 +34,8 @@ backend/results/
 .vscode/
 .idea/
 .claude/
+CLAUDE.md
+
+# weekly planning notes, kept locally
+docs/plan-30-weeks.md
+docs/weekly/week*-plan.md
