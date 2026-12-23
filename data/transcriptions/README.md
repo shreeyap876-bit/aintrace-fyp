@@ -16,6 +16,18 @@ All five are from the 2082 amending Act (PDF SHA-256 `fb766d92…9704a`, see `da
 
 These pages were picked to cover different difficulties, not at random, so their error rate is not an estimate for the whole Act.
 
+## Page images
+
+The images are in `images/` (`page-02.png` and so on). They are not in git. To make them again, run this from the repository folder:
+
+```bash
+for p in 2 23 29 54 62; do
+  pdftoppm -r 300 -png -f $p -l $p data/pdfs/fb766d92ecf2d02a53e48316c6c476426de38c52a05318523139c9029e09704a.pdf data/transcriptions/images/page
+done
+```
+
+Made with Poppler 26.11.0. Each image is 1748 x 2481 pixels.
+
 ## How to transcribe
 
 - Type from the page image, not by correcting OCR output. Otherwise mistakes that look right are easily missed.
