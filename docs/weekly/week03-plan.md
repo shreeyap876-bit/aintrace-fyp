@@ -22,11 +22,11 @@
 - [ ] 2.1 Type page 29 by hand.
 - [ ] 2.2 Type page 54 by hand.
 - [ ] 2.3 Check all five typed pages against the images.
-- [ ] 2.4 Write down the scoring rules before seeing any results: spaces, line breaks, invisible joiners and quote marks.
-- [ ] 2.5 Write `evaluation/ocr_accuracy.py`: CER, WER and wrong section numbers.
-- [ ] 2.6 Test the script on small examples with known answers.
-- [ ] 2.7 Literature review: write the rule-based and LLM consolidation parts.
-- [ ] 2.8 Run the tests, commit and push.
+- [x] 2.4 Write down the scoring rules before seeing any results: spaces, line breaks, invisible joiners and quote marks.
+- [x] 2.5 Write `evaluation/ocr_accuracy.py`: CER, WER and wrong section numbers.
+- [x] 2.6 Test the script on small examples with known answers.
+- [x] 2.7 Literature review: write the rule-based and LLM consolidation parts.
+- [x] 2.8 Run the tests, commit and push.
 
 ## Day 3: results and decision
 
@@ -49,7 +49,7 @@ Typing (1.4-1.6, 2.1-2.3) is done by Shreeya from the page images only, followin
 
 ## Jira
 
-KAN-17 covers the typing and the scoring script (Days 1 and 2). KAN-18 covers the models and the comparison (1.2, 1.3 and Day 3).
+KAN-17 covers the typing and the scoring script (Days 1 and 2), with KAN-54 for the scoring rules and KAN-55 for the script. KAN-18 covers the models and the comparison (1.2, 1.3 and Day 3).
 
 ## Day 1 notes
 
@@ -61,3 +61,11 @@ KAN-17 covers the typing and the scoring script (Days 1 and 2). KAN-18 covers th
 - `--tessdata-dir` chooses the model folder. If a model is missing from that folder the command stops, and does not use the installed one instead.
 - All three downloaded models ran on page 62. This only checked that they work. Nothing was scored.
 - 1.7: the literature review draft already has sections for all five themes in Section 3.2 of the proposal, so no separate outline was made.
+
+## Day 2 notes
+
+- Tests: 82 / 82 passing (25 new, for the scoring script). `ruff check` clean, and CI now checks `evaluation/` too.
+- Still to do: typing all five pages (1.4 to 1.6, 2.1 and 2.2) and checking them (2.3). Day 3 cannot start scoring until they are typed.
+- 2.4: the scoring rules are in `evaluation/README.md`. They were committed before the script, and no model has been scored yet.
+- 2.6: the script was tested only on short made-up examples, not on OCR output from the chosen pages.
+- 2.7: the literature review draft already covers rule-based consolidation (3.1 and 3.2) and LLM consolidation (3.3 and 3.4).

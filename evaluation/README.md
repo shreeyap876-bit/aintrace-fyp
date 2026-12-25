@@ -35,3 +35,13 @@ The model with the lowest CER over all pages is chosen, as the proposal says. Th
 3. Numbers of up to three digits followed by a full stop, such as ७८. or ३ज.
 
 A number is correct only if all its digits and its letter are correct, with no extra ones. ५६ read as ५१६ is one wrong number. Spaces and punctuation around the number are ignored here, and an English digit with the same value is accepted, because it still points to the same provision. Numbers that OCR invents where the page has none are not counted here, but they do raise the CER.
+
+## Running the script
+
+From the `backend` folder, with one OCR text file for each model:
+
+```bash
+python ../evaluation/ocr_accuracy.py hin.txt nep.txt devanagari.txt
+```
+
+The OCR files are written by `python -m app.ocr.run`. The script finds the typed pages in `data/transcriptions/` by name (`act_2082_page_02.txt`) and scores only those. It prints a table for each page and for all pages together, then lists every section number that was read wrongly. It stops with an error if an OCR file lacks one of the typed pages. The tests are in `backend/tests/test_ocr_accuracy.py`.
