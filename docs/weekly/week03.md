@@ -32,7 +32,11 @@ Per-page results, the wrong numbers and the main kinds of mistake are in `docs/o
 **5. Default model**
 - `script/Devanagari` had the lowest CER, so it is now the default, as the proposal says. The Dockerfile and CI install it too.
 
-**6. Tests**
+**6. Scanned Gazette page**
+- A scanned 2034 BS Nepal Rajpatra Part 2 (48 pages, CC0, from the Internet Archive) was read with the new default. Page 24, from the मालपोत ऐन, २०३४, was chosen as the test page because it is a principal Act, not an amending one.
+- OCR took 4.00 s per page, about four times the 2082 Act. The scan cuts off line ends, and the old form of अ is read as श्र. Details are in `docs/ocr-comparison.md`.
+
+**7. Tests**
 - 82 / 82 passing on the development laptop, `ruff check` clean.
 
 ## 2. What can be shown
@@ -48,12 +52,12 @@ Per-page results, the wrong numbers and the main kinds of mistake are in `docs/o
 - **`hin` is not suitable.** Its CER is more than three times higher. It reads Nepali letters such as ङ and ञ as Hindi ones and adds full stops and anusvara that are not on the page. The Week 1 development text came from `hin`.
 - **The default uses the installed model files, not the scored ones.** The installed `script/Devanagari` is the smaller rounded type. Whether to use the `tessdata_best` files by default is still open.
 - **All three models misread one visarga.** On page 62 they all read the ः after छन् as a colon. The image was checked, and the typed page is right.
-- **No scanned Gazette page yet (3.5).** None was found this week. The held-out set is not fixed yet, so any page chosen must not come from an Act that may later be held out.
+- **Scans are much harder than the 2082 PDF.** On the 2034 scan, OCR misses cut-off line ends, reads the old अ as श्र and picks up the digitisation label. The page has not been typed, so there is no error rate for it yet.
 
 ## 4. Plan for next week (Week 4)
 
 - Decide whether the default should use the `tessdata_best` model files.
-- Find a scanned Gazette page that is not from a held-out Act.
+- Type page 24 of the 2034 scan and score it, to measure the drop on a real scan.
 - Finish the literature review: the research gap and the final check.
 
 ## 5. Questions for the supervisor

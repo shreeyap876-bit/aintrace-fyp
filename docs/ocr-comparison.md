@@ -116,3 +116,26 @@ The extra spaces are the most common error for both of the better models. They s
 - The default model in `backend/app/ocr/tesseract.py` is now `script/Devanagari`.
 - The Dockerfile and CI now install `tesseract-ocr-script-deva` as well as `tesseract-ocr-nep`.
 - The default still uses the installed model files. They are the smaller rounded type (`int_mode=1`), not the `tessdata_best` files scored here. To get the scored model, pass `--tessdata-dir ../data/tessdata_best`.
+
+## Scanned Gazette page (3.5)
+
+The 2082 Act is a Word export, so one real scan was found to see how the pipeline copes with one.
+
+| | |
+|---|---|
+| Source | Nepal Rajpatra Part 2, 2034 BS, scanned by eGangotri at Nepal Sanskrit University, Dang. Internet Archive item `caxf-nepal-rajpatra-bhag-2-nepali-law-journal-kathmandu`, licence CC0 1.0. Downloaded on 27 December 2026. |
+| File | 48 pages, 20,442,909 bytes, SHA-256 `ced308f7cb2c4a787269131134dff731e172c67693029fd066b46ca797d4f389`. Stored in `data/pdfs/`, not in git. |
+| Contents | Acts No. 21 to 26 of 2034. Nos. 21 to 24 are amending Acts (Industrial Enterprise, Commercial Bank, National Transport Management, Royal Nepal Airlines Corporation). No. 25 is the मालपोत ऐन, २०३४, a new principal Act. |
+| Page chosen | PDF page 24 (printed page २४), in the मालपोत ऐन, २०३४. It is not an amending Act, so it cannot be part of the held-out set of amending Acts. |
+| Model | `script/Devanagari` from `tessdata_best`, the same settings as above |
+
+The whole issue was read once. Rendering took 282.3 s (5.88 s per page) and OCR 191.9 s (4.00 s per page), 474.2 s in all. That is about four times slower per page than the 2082 Act, because the scanned pages are larger colour images.
+
+This page has not been typed, so it has no error rate. Looking at the output against the image shows problems the 2082 pages did not have:
+
+- The scan cuts off the right edge of some lines, so the ends of those words are missing from the output.
+- The old typeface prints अ in a form close to श्र, and OCR reads it as श्र (श्रधीनमा for अधीनमा).
+- The digitisation label at the top of each page ("Digitization: eGangotri…") is read as text.
+- Stains and show-through from the back of the page add stray marks such as `!`, `;` and `ft`.
+
+The clean-up step will need rules for the header label and the old अ form before scanned Gazettes can be parsed.
