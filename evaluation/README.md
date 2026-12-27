@@ -28,6 +28,8 @@ The wrong, missing and extra counts are the smallest number that turns one text 
 
 The model with the lowest CER over all pages is chosen, as the proposal says. The other two measures are reported next to it.
 
+**Added on 27 December 2026, after the Week 3 results were seen:** if two models have the same CER, the one with fewer wrong section numbers is chosen, then the one with the lower WER. This was needed because `nep` and `script/Devanagari` tied at 34 character errors. Wrong section numbers come first because a misread number can still parse and change the wrong section.
+
 ### What counts as a section number
 
 1. Numbers after दफा or उपदफा, including lists such as दफा ५, ६ र ७ख.

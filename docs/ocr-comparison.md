@@ -1,8 +1,8 @@
 # OCR model comparison (Week 3)
 
-**Result:** `script/Devanagari` had the lowest character error rate (CER) over the five typed pages, 0.78%, so it is now the default model. `nep` was almost the same at 0.81%. The gap is one character out of 4,466, which is too small to show that one model is better than the other. `hin` was clearly worse at 2.93%.
+**Result:** `nep` and `script/Devanagari` tied on character error rate (CER) over the five typed pages, with 34 errors each (0.76%). `script/Devanagari` misread fewer section numbers (2 of 90 against 3 of 90) and had a lower word error rate (5.03% against 5.31%), so it is now the default model. `hin` was clearly worse at 2.89%.
 
-The choice follows the rule written before scoring (`evaluation/README.md`): the model with the lowest CER over all pages is chosen.
+The rule written before scoring (`evaluation/README.md`) chooses the model with the lowest CER. It had no rule for a tie. The tie-break on wrong section numbers was added on 27 December 2026, after the results were seen, and is recorded as such in `evaluation/README.md`.
 
 ## Set-up
 
@@ -31,11 +31,11 @@ All pages together (4,466 characters, 735 words, 90 section numbers):
 
 | Model | CER | WER | Wrong section numbers | Character errors |
 |---|---|---|---|---|
-| `hin` | 2.93% | 15.24% | 7 of 90 | 131 |
-| `nep` | 0.81% | 5.58% | 3 of 90 | 36 |
-| `script/Devanagari` | **0.78%** | **5.17%** | **2 of 90** | 35 |
+| `hin` | 2.89% | 15.10% | 7 of 90 | 129 |
+| `nep` | **0.76%** | 5.31% | 3 of 90 | 34 |
+| `script/Devanagari` | **0.76%** | **5.03%** | **2 of 90** | 34 |
 
-WER is word error rate. `script/Devanagari` also had the lowest WER and the fewest wrong section numbers, but those differences from `nep` are small too.
+WER is word error rate. The differences between `nep` and `script/Devanagari` on WER and section numbers are small too.
 
 By page:
 
@@ -43,11 +43,11 @@ By page:
 |---|---|---|---|---|---|---|---|
 | 2 | 1081 | 2.59% | 0.74% | 0.65% | 11.92% | 4.15% | 3.11% |
 | 23 | 1037 | 2.70% | 0.39% | 0.48% | 13.75% | 3.75% | 4.38% |
-| 29 | 970 | 3.40% | 0.72% | 1.13% | 19.87% | 5.96% | 6.62% |
+| 29 | 970 | 3.30% | 0.72% | 1.03% | 19.87% | 5.96% | 5.96% |
 | 54 | 1001 | 3.30% | 1.20% | 0.90% | 16.46% | 7.32% | 6.71% |
-| 62 | 377 | 2.39% | 1.33% | 0.80% | 14.93% | 8.96% | 5.97% |
+| 62 | 377 | 2.12% | 0.80% | 0.80% | 13.43% | 5.97% | 5.97% |
 
-`nep` was better on pages 23 and 29, and `script/Devanagari` on pages 2, 54 and 62. Neither model is better on every page.
+`nep` had the lower CER on pages 23 and 29, `script/Devanagari` on pages 2 and 54, and they were equal on page 62. Neither model is better on every page.
 
 Wrong section numbers:
 
@@ -84,19 +84,19 @@ Each model was timed once. Speed does not separate them. These times are not com
 
 Counted from the character alignment on the five pages.
 
-**`hin` (131 errors)**
+**`hin` (129 errors)**
 - Extra marks that are not on the page: 23 full stops, 12 anusvara (ं) and 9 spaces.
 - Nepali-only letters read as Hindi ones: ङ as ड (7 times) and ञ as ज, ब or च.
 - Vowel signs: ै read as े (9 times).
 - Digits: an extra digit inside a number (१५० as १४५०) and ३ read as a letter.
 
-**`nep` (36 errors)**
+**`nep` (34 errors)**
 - Extra spaces (7).
-- The visarga ः read as a colon, and extra colons (7 in all).
+- Colons: 4 extra, 1 left out, and 1 visarga read as a colon.
 - Opening brackets left out (4).
 - Digits read as other digits: ५ as १, ४ or the English 2.
 
-**`script/Devanagari` (35 errors)**
+**`script/Devanagari` (34 errors)**
 - Extra spaces (10).
 - Vowel signs: ै as े (5) and ौ as ो (3).
 - ञ read as ज, or an extra ज before it.
@@ -109,13 +109,13 @@ Extra spaces are the most common error for both of the better models. A space in
 - Five pages from one Act, chosen for difficulty and not at random. The error rates are not an estimate for the whole Act or for other Acts.
 - The 2082 PDF was exported from Word, so it is cleaner than a scanned Gazette. A scan is likely to give higher error rates.
 - One person typed the pages, so typing mistakes are possible. See "Checking the typed pages" below.
-- The gap between `nep` and `script/Devanagari` is one character. Three marks that look the same as a visarga or a colon are enough to make it a tie (see below).
+- `nep` and `script/Devanagari` tie on CER. Before the three colons were corrected, `script/Devanagari` was one character ahead, so one typing decision is enough to change the order.
 
 ## Checking the typed pages (2.3)
 
 The typed pages were checked a second time on 27 December 2026, after the first scoring. Three things were compared with each typed page: the page image, the OCR output of all three models, and the PDF's own text layer. The text layer is not usable as a transcription, because its conjuncts come out wrong, but it does record where the Word document had spaces and which mark was typed.
 
-**Corrected:** ten spaces, all confirmed by the text layer.
+**Corrected spaces:** ten, all confirmed by the text layer.
 
 | Page | Was | Now |
 |---|---|---|
@@ -125,9 +125,17 @@ The typed pages were checked a second time on 27 December 2026, after the first 
 | 54 | `पर्नेछ। "` | `पर्नेछ।"` |
 | 62 | `ऐन,२०२०,`, `ऐन,२०६३ ।` | `ऐन, २०२०,`, `ऐन, २०६३।` |
 
-No letters or digits were wrong. Every other place where the models disagreed with the typing was checked, and the typing was right (for example वन and पूरक on page 54, and सम्झौता on pages 2 and 29). The pages were scored again after the corrections, and the tables above are the new scores. Before the corrections the figures were 0.94% for `script/Devanagari`, 0.96% for `nep` and 3.14% for `hin`. The order did not change.
+No letters or digits were wrong. Every other place where the models disagreed with the typing was checked, and the typing was right (for example वन and पूरक on page 54, and सम्झौता on pages 2 and 29). The pages were scored again after the corrections.
 
-**Not changed, open:** colon or visarga. In this font a colon and a visarga look the same. The text layer stores the mark in छः- (after छ) as a visarga, but in three places it stores a colon: `छन्:-` on page 29, and `खारेजी:` and `छन्:-` on page 62. The typed pages have a visarga in all three, which Shreeya confirmed from the image for page 62. If these three are scored as colons, `nep` and `script/Devanagari` both have 34 errors (0.76%), a tie. The pre-set rule does not say what to do in a tie.
+**Corrected marks:** three visargas changed to colons. In this font a colon and a visarga look the same, so the image cannot settle it. The text layer stores the mark in छः- (after छ) as a visarga, but stores a colon in `छन्:-` on page 29, and in `खारेजी:` and `छन्:-` on page 62. The typed pages had a visarga in all three. They now have colons, to match the character in the source document.
+
+CER over all five pages at each stage:
+
+| Typed pages | `hin` | `nep` | `script/Devanagari` |
+|---|---|---|---|
+| As first typed | 3.14% | 0.96% | 0.94% |
+| After the ten spaces | 2.93% | 0.81% | 0.78% |
+| After the three colons (final) | 2.89% | 0.76% | 0.76% |
 
 ## What changed in the code
 

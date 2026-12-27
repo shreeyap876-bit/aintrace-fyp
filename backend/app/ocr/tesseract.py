@@ -7,7 +7,8 @@ from pathlib import Path
 
 from app.ocr.render import ToolMissing, find_tool, page_number
 
-# Lowest CER in the Week 3 comparison, see docs/ocr-comparison.md
+# Chosen in the Week 3 comparison (tied on CER, fewer wrong section numbers).
+# See docs/ocr-comparison.md
 DEFAULT_LANGUAGE = "script/Devanagari"
 PAGE_SEGMENTATION_MODE = 6  # treat the page as one uniform block of text
 
