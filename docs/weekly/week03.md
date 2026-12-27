@@ -6,7 +6,8 @@
 ## 1. What was done this week
 
 **1. Typed pages**
-- Pages 2, 23, 29, 54 and 62 of the 2082 amending Act were typed by hand from 300 dpi page images (4,459 characters in all). They are in `data/transcriptions/`.
+- Pages 2, 23, 29, 54 and 62 of the 2082 amending Act were typed by hand from 300 dpi page images (4,466 characters in all). They are in `data/transcriptions/`.
+- They were checked again against the images and the PDF's text layer. Ten missing or extra spaces were corrected, and the models were scored again.
 
 **2. OCR models**
 - Three `tessdata_best` 4.1.0 models were downloaded: `hin`, `nep` and `script/Devanagari`. Their source and SHA-256 hashes are in `data/tessdata_best/README.md`.
@@ -23,9 +24,9 @@ All five pages together, Tesseract 5.5.4, `--psm 6`, 300 dpi:
 
 | Model | CER | WER | Wrong section numbers |
 |---|---|---|---|
-| `hin` | 3.14% | 17.58% | 7 of 90 |
-| `nep` | 0.96% | 7.55% | 3 of 90 |
-| `script/Devanagari` | 0.94% | 7.14% | 2 of 90 |
+| `hin` | 2.93% | 15.24% | 7 of 90 |
+| `nep` | 0.81% | 5.58% | 3 of 90 |
+| `script/Devanagari` | 0.78% | 5.17% | 2 of 90 |
 
 Per-page results, the wrong numbers and the main kinds of mistake are in `docs/ocr-comparison.md`. Reading the whole Act took 76 to 77 s with each model.
 
@@ -47,11 +48,11 @@ Per-page results, the wrong numbers and the main kinds of mistake are in `docs/o
 
 ## 3. Problems and decisions
 
-- **`nep` and `script/Devanagari` are almost tied.** The gap is one character out of 4,459, and `nep` did better on two of the five pages. The rule fixed before scoring chose `script/Devanagari`, so that model was taken, but one typing mistake could reverse the result.
+- **`nep` and `script/Devanagari` are almost tied.** The gap is one character out of 4,466, and `nep` did better on two of the five pages. The rule fixed before scoring chose `script/Devanagari`, so that model was taken. Three marks that may be colons rather than visargas would make it a tie (see below).
 - **Wrong section numbers matter more than CER.** `nep` read दफा १२५ as १२४, which is still a valid number, so the parser would change the wrong section. The `script/Devanagari` mistakes were in clause labels (ञ२ read as जञ२), which are easier to notice.
 - **`hin` is not suitable.** Its CER is more than three times higher. It reads Nepali letters such as ङ and ञ as Hindi ones and adds full stops and anusvara that are not on the page. The Week 1 development text came from `hin`.
 - **The default uses the installed model files, not the scored ones.** The installed `script/Devanagari` is the smaller rounded type. Whether to use the `tessdata_best` files by default is still open.
-- **All three models misread one visarga.** On page 62 they all read the ः after छन् as a colon. The image was checked, and the typed page is right.
+- **Colon or visarga is still open.** They look the same in this font. The PDF's text layer has a colon in three places where the typed pages have a visarga (page 29 छन्:-, page 62 खारेजी: and छन्:-). Scored as colons, `nep` and `script/Devanagari` tie at 34 errors each, and the pre-set rule has no tie-break.
 - **Scans are much harder than the 2082 PDF.** On the 2034 scan, OCR misses cut-off line ends, reads the old अ as श्र and picks up the digitisation label. The page has not been typed, so there is no error rate for it yet.
 
 ## 4. Plan for next week (Week 4)
