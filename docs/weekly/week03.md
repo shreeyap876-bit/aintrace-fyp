@@ -1,0 +1,69 @@
+# Week 3 Progress Log: AinTrace
+
+**Student:** Shreeya Parajuli (2508853) · **Supervisor:** Chiranjivi Khanal
+**Week:** 3 · **Dates:** 23 to 27 December 2026 · **Meeting date:** ____
+
+## 1. What was done this week
+
+**1. Typed pages**
+- Pages 2, 23, 29, 54 and 62 of the 2082 amending Act were typed by hand from 300 dpi page images (4,459 characters in all). They are in `data/transcriptions/`.
+
+**2. OCR models**
+- Three `tessdata_best` 4.1.0 models were downloaded: `hin`, `nep` and `script/Devanagari`. Their source and SHA-256 hashes are in `data/tessdata_best/README.md`.
+- The installed models turned out to be the smaller rounded type (`int_mode=1`), so the Week 2 figures came from those.
+- `--tessdata-dir` was added to the OCR command to choose the model folder.
+
+**3. Scoring script**
+- The scoring rules were written and committed before any model was scored (`evaluation/README.md`).
+- `evaluation/ocr_accuracy.py` gives the character error rate (CER), word error rate (WER) and wrong section numbers.
+
+**4. Comparison**
+
+All five pages together, Tesseract 5.5.4, `--psm 6`, 300 dpi:
+
+| Model | CER | WER | Wrong section numbers |
+|---|---|---|---|
+| `hin` | 3.14% | 17.58% | 7 of 90 |
+| `nep` | 0.96% | 7.55% | 3 of 90 |
+| `script/Devanagari` | 0.94% | 7.14% | 2 of 90 |
+
+Per-page results, the wrong numbers and the main kinds of mistake are in `docs/ocr-comparison.md`. Reading the whole Act took 76 to 77 s with each model.
+
+**5. Default model**
+- `script/Devanagari` had the lowest CER, so it is now the default, as the proposal says. The Dockerfile and CI install it too.
+
+**6. Tests**
+- 82 / 82 passing on the development laptop, `ruff check` clean.
+
+## 2. What can be shown
+
+1. A typed page next to its page image.
+2. The scoring script run on the three OCR files, and its table.
+3. `docs/ocr-comparison.md`, with the list of wrong section numbers.
+
+## 3. Problems and decisions
+
+- **`nep` and `script/Devanagari` are almost tied.** The gap is one character out of 4,459, and `nep` did better on two of the five pages. The rule fixed before scoring chose `script/Devanagari`, so that model was taken, but one typing mistake could reverse the result.
+- **Wrong section numbers matter more than CER.** `nep` read दफा १२५ as १२४, which is still a valid number, so the parser would change the wrong section. The `script/Devanagari` mistakes were in clause labels (ञ२ read as जञ२), which are easier to notice.
+- **`hin` is not suitable.** Its CER is more than three times higher. It reads Nepali letters such as ङ and ञ as Hindi ones and adds full stops and anusvara that are not on the page. The Week 1 development text came from `hin`.
+- **The default uses the installed model files, not the scored ones.** The installed `script/Devanagari` is the smaller rounded type. Whether to use the `tessdata_best` files by default is still open.
+- **One possible typing mistake.** On page 62 all three models read a colon where the typed page has a visarga (ः). This needs checking against the image.
+- **No scanned Gazette page yet (3.5).** None was found this week. The held-out set is not fixed yet, so any page chosen must not come from an Act that may later be held out.
+
+## 4. Plan for next week (Week 4)
+
+- Check the page 62 mark and re-score if the typed page changes.
+- Decide whether the default should use the `tessdata_best` model files.
+- Find a scanned Gazette page that is not from a held-out Act.
+- Finish the literature review: the research gap and the final check.
+
+## 5. Questions for the supervisor
+
+1. The two best models differ by one character over five pages. Is following the pre-set rule enough, or should more pages be typed before the choice is final?
+2. Should the default use the larger `tessdata_best` model files, even though they are not installed by the system package?
+
+## 6. Supervisor comments
+
+_______________________________________________
+
+_______________________________________________
