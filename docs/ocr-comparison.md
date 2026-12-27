@@ -108,7 +108,7 @@ The extra spaces are the most common error for both of the better models. They s
 
 - Five pages from one Act, chosen for difficulty and not at random. The error rates are not an estimate for the whole Act or for other Acts.
 - The 2082 PDF was exported from Word, so it is cleaner than a scanned Gazette. A scan is likely to give higher error rates.
-- One person typed the pages, so typing mistakes are possible. On page 62, all three models read one mark after छन् as a colon where the typed page has a visarga (ः). This should be checked against the image.
+- One person typed the pages, so typing mistakes are possible. On page 62, all three models read the mark after छन् as a colon. It was checked against the image and is a visarga (ः), as typed, so this is an OCR error in all three models.
 - The gap between `nep` and `script/Devanagari` is one character. One typing mistake on any page could reverse the result.
 
 ## What changed in the code

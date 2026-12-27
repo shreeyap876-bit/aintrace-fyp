@@ -47,12 +47,11 @@ Per-page results, the wrong numbers and the main kinds of mistake are in `docs/o
 - **Wrong section numbers matter more than CER.** `nep` read दफा १२५ as १२४, which is still a valid number, so the parser would change the wrong section. The `script/Devanagari` mistakes were in clause labels (ञ२ read as जञ२), which are easier to notice.
 - **`hin` is not suitable.** Its CER is more than three times higher. It reads Nepali letters such as ङ and ञ as Hindi ones and adds full stops and anusvara that are not on the page. The Week 1 development text came from `hin`.
 - **The default uses the installed model files, not the scored ones.** The installed `script/Devanagari` is the smaller rounded type. Whether to use the `tessdata_best` files by default is still open.
-- **One possible typing mistake.** On page 62 all three models read a colon where the typed page has a visarga (ः). This needs checking against the image.
+- **All three models misread one visarga.** On page 62 they all read the ः after छन् as a colon. The image was checked, and the typed page is right.
 - **No scanned Gazette page yet (3.5).** None was found this week. The held-out set is not fixed yet, so any page chosen must not come from an Act that may later be held out.
 
 ## 4. Plan for next week (Week 4)
 
-- Check the page 62 mark and re-score if the typed page changes.
 - Decide whether the default should use the `tessdata_best` model files.
 - Find a scanned Gazette page that is not from a held-out Act.
 - Finish the literature review: the research gap and the final check.
