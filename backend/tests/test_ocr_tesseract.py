@@ -14,7 +14,7 @@ NEPALI_PAGE = Path(__file__).parent / "fixtures" / "page-7.png"
 has_tesseract = shutil.which("tesseract") is not None
 needs_tesseract = pytest.mark.skipif(not has_tesseract, reason="tesseract is not installed")
 needs_nepali = pytest.mark.skipif(
-    not has_tesseract or "nep" not in tesseract.installed_languages(),
+    not has_tesseract or tesseract.DEFAULT_LANGUAGE not in tesseract.installed_languages(),
     reason="Tesseract's Nepali data is not installed",
 )
 

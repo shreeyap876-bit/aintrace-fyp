@@ -23,7 +23,7 @@ jobs:
       - name: Install Poppler and Tesseract with Nepali for the OCR tests
         run: >
           sudo apt-get update && sudo apt-get install -y --no-install-recommends
-          poppler-utils tesseract-ocr tesseract-ocr-eng tesseract-ocr-nep
+          poppler-utils tesseract-ocr tesseract-ocr-eng tesseract-ocr-nep tesseract-ocr-script-deva
       - run: pip install -r requirements-dev.txt
       - run: ruff check --config pyproject.toml . ../evaluation
       - run: pytest
