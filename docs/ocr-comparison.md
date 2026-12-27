@@ -141,6 +141,7 @@ CER over all five pages at each stage:
 
 - The default model in `backend/app/ocr/tesseract.py` is now `script/Devanagari`.
 - The Dockerfile and CI now install `tesseract-ocr-script-deva` as well as `tesseract-ocr-nep`.
+- That package installs the model as `Devanagari`, not `script/Devanagari`. The OCR command now accepts either name when no model folder is chosen. Before this fix the default failed in Docker, and CI did not notice because the Nepali OCR test skipped itself.
 - The default still uses the installed model files. They are the smaller rounded type (`int_mode=1`), not the `tessdata_best` files scored here. To get the scored model, pass `--tessdata-dir ../data/tessdata_best`.
 
 ## Scanned Gazette page (3.5)

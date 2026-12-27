@@ -41,14 +41,25 @@ def installed_languages(tessdata_dir: Path | None = None) -> set[str]:
     return {line.strip() for line in result.stdout.splitlines()[1:] if line.strip()}
 
 
-def check_language(language: str, tessdata_dir: Path | None = None) -> None:
-    """Stop early if the language data is missing, before any page is rendered."""
+def check_language(language: str, tessdata_dir: Path | None = None) -> str:
+    """Stop early if the language data is missing, before any page is rendered.
+
+    Returns the name to give Tesseract. Script models such as script/Devanagari sit
+    in a script/ folder in tessdata_best and Homebrew, but the Debian package used in
+    Docker and CI installs the same model at the top level, as plain Devanagari.
+    """
     if tessdata_dir is not None and not tessdata_dir.is_dir():
         raise LanguageMissing(f"model folder not found: {tessdata_dir}")
-    if language not in installed_languages(tessdata_dir):
-        if tessdata_dir is not None:
-            raise LanguageMissing(f"there is no '{language}' model in {tessdata_dir}")
-        raise LanguageMissing(f"Tesseract has no '{language}' language data installed")
+    installed = installed_languages(tessdata_dir)
+    if language in installed:
+        return language
+    if language.startswith("script/") and tessdata_dir is None:
+        top_level = language.removeprefix("script/")
+        if top_level in installed:
+            return top_level
+    if tessdata_dir is not None:
+        raise LanguageMissing(f"there is no '{language}' model in {tessdata_dir}")
+    raise LanguageMissing(f"Tesseract has no '{language}' language data installed")
 
 
 def ocr_image(
@@ -69,5 +80,6 @@ def ocr_pages(
     images: Iterable[Path], language: str = DEFAULT_LANGUAGE, tessdata_dir: Path | None = None
 ) -> Iterator[PageText]:
     """OCR page images one at a time, so the caller can show progress."""
+    language = check_language(language, tessdata_dir)
     for image in images:
         yield PageText(page_number(image), ocr_image(image, language, tessdata_dir))

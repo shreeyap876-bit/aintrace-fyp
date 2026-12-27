@@ -91,7 +91,7 @@ def run(args: argparse.Namespace) -> None:
     output = args.output or DEFAULT_OUTPUT_DIR / f"{args.pdf.stem}.txt"
     if output.exists() and not args.force:
         raise FileExistsError(f"{output} already exists (use --force to replace it)")
-    check_language(args.language, args.tessdata_dir)
+    args.language = check_language(args.language, args.tessdata_dir)
 
     started = time.perf_counter()
     stored = store_pdf(args.pdf, settings.pdf_store_dir)

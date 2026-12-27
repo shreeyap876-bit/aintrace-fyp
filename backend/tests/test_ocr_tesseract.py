@@ -13,9 +13,19 @@ NEPALI_PAGE = Path(__file__).parent / "fixtures" / "page-7.png"
 
 has_tesseract = shutil.which("tesseract") is not None
 needs_tesseract = pytest.mark.skipif(not has_tesseract, reason="tesseract is not installed")
+
+
+def default_model_installed() -> bool:
+    try:
+        check_language(tesseract.DEFAULT_LANGUAGE)
+    except LanguageMissing:
+        return False
+    return True
+
+
 needs_nepali = pytest.mark.skipif(
-    not has_tesseract or tesseract.DEFAULT_LANGUAGE not in tesseract.installed_languages(),
-    reason="Tesseract's Nepali data is not installed",
+    not has_tesseract or not default_model_installed(),
+    reason="Tesseract's default Nepali model is not installed",
 )
 
 
@@ -42,6 +52,20 @@ def test_model_is_looked_up_in_the_chosen_folder(tmp_path):
     # Installed models do not count when another folder is chosen
     with pytest.raises(LanguageMissing, match="no 'eng' model in"):
         check_language("eng", tmp_path)
+
+
+def test_script_model_is_found_at_the_top_level(monkeypatch):
+    # The Debian package installs script/Devanagari as plain Devanagari
+    monkeypatch.setattr(tesseract, "installed_languages", lambda folder=None: {"Devanagari"})
+    assert check_language("script/Devanagari") == "Devanagari"
+    with pytest.raises(LanguageMissing):
+        check_language("script/Latin")
+
+
+def test_script_model_must_be_in_its_folder_when_a_folder_is_chosen(monkeypatch, tmp_path):
+    monkeypatch.setattr(tesseract, "installed_languages", lambda folder=None: {"Devanagari"})
+    with pytest.raises(LanguageMissing, match="no 'script/Devanagari' model in"):
+        check_language("script/Devanagari", tmp_path)
 
 
 def test_missing_model_folder_is_reported(tmp_path):
