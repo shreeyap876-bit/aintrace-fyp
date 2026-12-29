@@ -11,17 +11,17 @@
 - [x] 1.1 Make 300 dpi images of pages 2, 23, 29, 54 and 62.
 - [x] 1.2 Download the three `tessdata_best` models. Record their source and SHA-256. (The installed `hin` and `nep` are about 1 MB each, which points to the smaller "fast" versions.)
 - [x] 1.3 Add an option to the OCR command to choose the model folder, with a test.
-- [ ] 1.4 Type page 62 by hand.
-- [ ] 1.5 Type page 2 by hand.
-- [ ] 1.6 Type page 23 by hand.
+- [x] 1.4 Type page 62 by hand.
+- [x] 1.5 Type page 2 by hand.
+- [x] 1.6 Type page 23 by hand.
 - [x] 1.7 Literature review: write the outline, using the five themes in Section 3.2 of the proposal.
 - [x] 1.8 Run the tests, commit and push.
 
 ## Day 2: last pages and the scoring script
 
-- [ ] 2.1 Type page 29 by hand.
-- [ ] 2.2 Type page 54 by hand.
-- [ ] 2.3 Check all five typed pages against the images.
+- [x] 2.1 Type page 29 by hand.
+- [x] 2.2 Type page 54 by hand.
+- [x] 2.3 Check all five typed pages against the images.
 - [x] 2.4 Write down the scoring rules before seeing any results: spaces, line breaks, invisible joiners and quote marks.
 - [x] 2.5 Write `evaluation/ocr_accuracy.py`: CER, WER and wrong section numbers.
 - [x] 2.6 Test the script on small examples with known answers.
@@ -30,14 +30,14 @@
 
 ## Day 3: results and decision
 
-- [ ] 3.1 Run the three models on the five pages with the same settings. Record the tool versions and times.
-- [ ] 3.2 Score each model and write the results table in `docs/ocr-comparison.md`.
-- [ ] 3.3 List the main kinds of mistake each model makes.
-- [ ] 3.4 Choose the model with the lowest CER, as the proposal says. Update the OCR command if the default changes.
-- [ ] 3.5 Look for one scanned Gazette page to test on. It must not come from a held-out Act.
-- [ ] 3.6 Literature review: write the Nepali OCR, dated-versions and platform parts.
-- [ ] 3.7 Write `docs/weekly/week03.md`.
-- [ ] 3.8 Run the tests, commit and push.
+- [x] 3.1 Run the three models on the five pages with the same settings. Record the tool versions and times.
+- [x] 3.2 Score each model and write the results table in `docs/ocr-comparison.md`.
+- [x] 3.3 List the main kinds of mistake each model makes.
+- [x] 3.4 Choose the model with the lowest CER, as the proposal says. Update the OCR command if the default changes.
+- [x] 3.5 Look for one scanned Gazette page to test on. It must not come from a held-out Act.
+- [x] 3.6 Literature review: write the Nepali OCR, dated-versions and platform parts.
+- [x] 3.7 Write `docs/weekly/week03.md`.
+- [x] 3.8 Run the tests, commit and push.
 
 Typing (1.4-1.6, 2.1-2.3) is done by Shreeya from the page images only, following `data/transcriptions/README.md`, without looking at OCR output first. The literature review is for M2, estimated for about 27 December 2026 (check the handbook); the research gap and final check follow in Week 4.
 
@@ -69,3 +69,12 @@ KAN-17 covers the typing and the scoring script (Days 1 and 2), with KAN-54 for 
 - 2.4: the scoring rules are in `evaluation/README.md`. They were committed before the script, and no model has been scored yet.
 - 2.6: the script was tested only on short made-up examples, not on OCR output from the chosen pages.
 - 2.7: the literature review draft already covers rule-based consolidation (3.1 and 3.2) and LLM consolidation (3.3 and 3.4).
+
+## Day 3 notes
+
+- Typing (1.4 to 1.6, 2.1, 2.2) done by Shreeya. 2.3 done on 27 December against the images, the OCR output and the PDF text layer: ten spaces corrected and three visargas changed to colons (to match the PDF text layer), then re-scored. `nep` and `script/Devanagari` tie on CER; tie-break on wrong section numbers added to `evaluation/README.md`.
+- 3.1 to 3.3: results in `docs/ocr-comparison.md`. Final CER: `script/Devanagari` 0.76%, `nep` 0.76%, `hin` 2.89%.
+- 3.4: default changed to `script/Devanagari`. Dockerfile and CI install `tesseract-ocr-script-deva`.
+- 3.5: page 24 of a scanned 2034 BS Rajpatra Part 2 (मालपोत ऐन, २०३४, a principal Act). Source and results in `docs/ocr-comparison.md`.
+- 3.6: already covered in the literature review (sections 1.3, 3.5, 3.6 and 3.8), which has been submitted for M2.
+- Tests: 82 / 82 passing, `ruff check` clean.
