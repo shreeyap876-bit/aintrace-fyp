@@ -12,4 +12,4 @@ The text is the raw OCR output, mistakes included. Clean-up happens in the parse
 
 The Tesseract and Poppler versions were not recorded. Running the same settings again with Tesseract 5.5.4 and Poppler 26.11.0 gives slightly different text (see `docs/weekly/week02.md`), so do not regenerate this file: the tests depend on it.
 
-This Act is used to write and tune the grammar, so results on it are development results, not accuracy figures. Held-out Acts never go in this folder.
+This Act is used to write and tune the grammar, so results on it are development results, not accuracy figures. Held-out Acts never go in this folder. They are listed in `data/heldout-list.md`.
