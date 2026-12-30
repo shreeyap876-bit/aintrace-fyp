@@ -25,3 +25,9 @@ The fallback is used only if one of the other three PDFs turns out to be unusabl
 | Fallback | `485b1044a82c9d05f87d30c8449387cf37ddc498c4268cf8e89cd502048c279e` | https://hr.parliament.gov.np/np/bills/4e1Hv1ED |
 
 These are not Gazette copies, because the Gazette site timed out on 29 December 2026. The 2074 file is a Law Commission copy. The other three are the certified-bill files on Parliament's site and still say विधेयक (bill) in the heading.
+
+## What has been looked at
+
+- Before freezing, a script searched the OCR text of all four PDFs for the three 2075 test cases and printed only page numbers and match scores. None of the three was found. Their real source is in `docs/test-case-sources.md`.
+- Page 1 of the 2075 Act was opened to confirm its title. That page also shows the first two instructions of its section 2. Nothing in the grammar, clean-up or splitter was changed because of it.
+- No other instruction was read.
