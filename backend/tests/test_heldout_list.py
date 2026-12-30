@@ -2,7 +2,10 @@
 
 import re
 
+import pytest
+
 from app.config import REPO_ROOT
+from app.ocr.storage import sha256_of
 
 LIST = (REPO_ROOT / "data" / "heldout-list.md").read_text(encoding="utf-8")
 
@@ -24,3 +27,12 @@ def test_development_act_is_not_held_out():
     development = set(re.findall(r"`([0-9a-f]{64})`", readme))
     assert development, "the development Act's hash is missing from data/dev/README.md"
     assert development.isdisjoint(FROZEN.values())
+
+
+@pytest.mark.parametrize("sha256", FROZEN.values(), ids=FROZEN.keys())
+def test_stored_pdf_is_the_frozen_file(sha256):
+    """The PDFs are not in the repository, so this runs only where they are stored."""
+    path = REPO_ROOT / "data" / "pdfs" / f"{sha256}.pdf"
+    if not path.is_file():
+        pytest.skip("PDF is not stored on this machine")
+    assert sha256_of(path) == sha256
