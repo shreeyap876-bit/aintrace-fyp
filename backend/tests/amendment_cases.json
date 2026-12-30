@@ -1,7 +1,7 @@
 [
-  {"source": "2075 Act, real", "expect": "SUBSTITUTE", "text": "दफा २ को खण्ड (छ) को सट्टा देहायको खण्ड (छ) राखिएको छ"},
-  {"source": "2075 Act, real", "expect": "SUBSTITUTE", "text": "दफा ३क. को सट्टा देहायको दफा ३क. राखिएको छ"},
-  {"source": "2075 Act, real", "expect": "INSERT_AFTER", "text": "दफा ३छ. पछि देहायको दफा ३ज. थपिएको छ"},
+  {"source": "2075 Constitution Amendment Act, real", "expect": "SUBSTITUTE", "text": "दफा २ को खण्ड (छ) को सट्टा देहायको खण्ड (छ) राखिएको छ"},
+  {"source": "2075 Constitution Amendment Act, real", "expect": "SUBSTITUTE", "text": "दफा ३क. को सट्टा देहायको दफा ३क. राखिएको छ"},
+  {"source": "2075 Constitution Amendment Act, real", "expect": "INSERT_AFTER", "text": "दफा ३छ. पछि देहायको दफा ३ज. थपिएको छ"},
   {"source": "2082 Act, real", "expect": "SUBSTITUTE_TEXT", "text": "दफा ३ को उपदफा (२) को खण्ड (च) मा रहेका \"र्जाज ददने\" भन्ने शब्दहरूको सट्टा \"र्जाज ददने र दस्तुर तोक्ने\" भन्ने शब्दहरू राखिएका छन्"},
   {"source": "2082 Act, real", "expect": "DELETE_TEXT", "text": "दफा ६ को उपदफा (२) मा रहेका \"को दफा २५ को खण्ड (११)\" भन्ने शब्दहरू झिकिएका छन्"},
   {"source": "2082 Act, real", "expect": "DELETE", "text": "दफा १२ख. को उपदफा (५) झिकिएको छ"},
