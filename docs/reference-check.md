@@ -2,7 +2,7 @@
 
 **Checked:** 30 December 2026 (Week 4, task 2.4)
 
-All 27 references were found and no correction to the list is needed. One claim about a website still has to be looked at (see the end).
+All references were found and no correction to the list is needed. One claim about a website still has to be looked at (see the end).
 
 ## The 18 papers
 
@@ -61,3 +61,22 @@ The review's own calculations were repeated:
 - Japanese system, from Huynh's count: 1,141 of 1,164 is 98.0% (review: around 98%).
 
 This shows that the numbers are in the papers. It does not replace reading each one in context.
+
+## The websites
+
+Every link opened on 30 December 2026.
+
+| Site | Claim checked | Result |
+|---|---|---|
+| legislation.gov.uk | Aims to add amendments within three months | On the help page |
+| LawVM | Finland is the main system, research preview, records unproven changes | On the home page |
+| nepal-law | No OCR, word accuracy above 99.5% | In the README |
+| Neplaws | Unofficial archive, Labour Act page lacks the 2075, 2081 and 2082 amendments | On the site |
+| Policy Nepal | 2082 Act amends 76 Acts and repeals two | On the page |
+| Normattiva | Shows Acts with changes as they stood over time | On the FAQ page |
+| Nepal Law Commission | Link only | Opens |
+
+## Still to look at
+
+- Table 1 of the review says nepal-law has "one version per Act". Its GitHub description now reads "one commit per law taking effect". Open the repository and confirm the claim still holds.
+- "I could not locate earlier versions" on the Nepal Law Commission site is the author's own search result and was not repeated here.
