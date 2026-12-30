@@ -17,3 +17,10 @@ FROZEN = {
 
 def test_list_has_exactly_the_frozen_hashes():
     assert set(re.findall(r"`([0-9a-f]{64})`", LIST)) == set(FROZEN.values())
+
+
+def test_development_act_is_not_held_out():
+    readme = (REPO_ROOT / "data" / "dev" / "README.md").read_text(encoding="utf-8")
+    development = set(re.findall(r"`([0-9a-f]{64})`", readme))
+    assert development, "the development Act's hash is missing from data/dev/README.md"
+    assert development.isdisjoint(FROZEN.values())
