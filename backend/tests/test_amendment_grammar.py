@@ -1,4 +1,7 @@
-"""The 17 hand-written cases from the feasibility prototype."""
+"""The 17 hand-written cases from the feasibility prototype.
+
+Where the three 2075 cases come from is recorded in docs/test-case-sources.md.
+"""
 
 import json
 from pathlib import Path
