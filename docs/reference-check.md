@@ -30,3 +30,34 @@ Author, year and title were compared with the first page of each PDF. The venue,
 | Żęgota (2026) | PDF, DOI record | Matches |
 
 Note: the DOI record gives the second author of Etcheverry et al. as "Real-del-Sarte". The paper and the ACL Anthology print "Thibaud Real", so the review keeps "Real, T.".
+
+## Figures quoted from the papers
+
+Each figure below was searched for in the text of its paper and found.
+
+| Paper | Figures found |
+|---|---|
+| Akarajaradwong et al. | 67.1% |
+| Arnold-Moore and Clemes | 1 February 1997 |
+| Cymbler et al. | 32,436 versions, 209 questions, 3.0%, 2.7%, 98.3% |
+| Etcheverry et al. | 3,124 examples, 1,399 modifications, 63.2%, 49.8%, 73.6% |
+| Fabrizi et al. | F1 0.823 and 0.931 |
+| Hengaju and Bal | 90.69%, 94.84%, 38.45%, 51.21% |
+| Huynh | 317 of 334 (94.9%), 165 of 245 (67.3%), 146, 23 errors in 1,164 |
+| Kashid and Bhattacharyya | 5.78%, 2.39% |
+| Parajuli and Kunwar | 5,731 queries, 302 statutes, 0.66 |
+| Paudel et al. | 85.70%, 96.35%, 97.71%, 99.81% |
+| Prior et al. (2025) | 908, 140, 117, 2.79, 50.3%, 20.51%, 36%, 12%, 99.47%, 37.1%, 59.4% |
+| Prior, Schultz and Grabmair | 312 questions |
+| Silber | 93% |
+| Singh | nine of ten systems |
+| Wagle et al. | 84%, 100 questions |
+| Żęgota | five participants |
+
+The review's own calculations were repeated:
+
+- Fine-tuned model, all cases: 63.2% of 49.8% is 31.5% (review: around 31%).
+- GPT-4, all cases: 61.4% of 91.3% is 56.1% (review: around 56%).
+- Japanese system, from Huynh's count: 1,141 of 1,164 is 98.0% (review: around 98%).
+
+This shows that the numbers are in the papers. It does not replace reading each one in context.
